@@ -1,0 +1,75 @@
+import type { CategoryKey, Lang } from './types';
+
+export const CATEGORIES: { key: CategoryKey; icon: string }[] = [
+  { key: 'smileys', icon: '😀' },
+  { key: 'people', icon: '👋' },
+  { key: 'animals', icon: '🐻' },
+  { key: 'food', icon: '🍔' },
+  { key: 'activity', icon: '⚽' },
+  { key: 'travel', icon: '✈️' },
+  { key: 'objects', icon: '💡' },
+  { key: 'symbols', icon: '🔣' },
+  { key: 'flags', icon: '🏁' },
+];
+
+const STRINGS = {
+  en: {
+    title: 'Emojis',
+    searchPlaceholder: 'Search in English or French… (bear, ours)',
+    clearSearch: 'Clear search',
+    categories: 'Categories',
+    skinTone: 'Skin tone',
+    tones: ['Default', 'Light', 'Medium-light', 'Medium', 'Medium-dark', 'Dark'],
+    recent: 'Recent',
+    favorites: 'Favorites',
+    noResults: 'No emoji found',
+    results: (n: number, q: string) => `${n} result${n > 1 ? 's' : ''} for “${q}”`,
+    copied: 'Copied!',
+    copyFailed: 'Copy failed',
+    compose: 'Compose',
+    composePlaceholder: 'Clicked emojis add up here',
+    copyAll: 'Copy',
+    clear: 'Clear',
+    addFavorite: 'Add to favorites',
+    removeFavorite: 'Remove from favorites',
+    darkMode: 'Switch to dark mode',
+    lightMode: 'Switch to light mode',
+    switchLang: 'Passer en français',
+    footer: 'No ads, no tracking. Emoji data from Unicode CLDR via',
+    cat: {
+      smileys: 'Smileys', people: 'People', animals: 'Animals & Nature', food: 'Food & Drink',
+      activity: 'Activity', travel: 'Travel & Places', objects: 'Objects', symbols: 'Symbols', flags: 'Flags',
+    },
+  },
+  fr: {
+    title: 'Emojis',
+    searchPlaceholder: 'Chercher en français ou en anglais… (ours, bear)',
+    clearSearch: 'Effacer la recherche',
+    categories: 'Catégories',
+    skinTone: 'Teint de peau',
+    tones: ['Par défaut', 'Clair', 'Moyennement clair', 'Moyen', 'Moyennement foncé', 'Foncé'],
+    recent: 'Récents',
+    favorites: 'Favoris',
+    noResults: 'Aucun emoji trouvé',
+    results: (n: number, q: string) => `${n} résultat${n > 1 ? 's' : ''} pour « ${q} »`,
+    copied: 'Copié !',
+    copyFailed: 'Échec de la copie',
+    compose: 'Composition',
+    composePlaceholder: 'Les emojis cliqués s’ajoutent ici',
+    copyAll: 'Copier',
+    clear: 'Effacer',
+    addFavorite: 'Ajouter aux favoris',
+    removeFavorite: 'Retirer des favoris',
+    darkMode: 'Passer en mode sombre',
+    lightMode: 'Passer en mode clair',
+    switchLang: 'Switch to English',
+    footer: 'Sans pub, sans pistage. Données emoji Unicode CLDR via',
+    cat: {
+      smileys: 'Smileys', people: 'Personnes', animals: 'Animaux & nature', food: 'Nourriture & boissons',
+      activity: 'Activités', travel: 'Voyages & lieux', objects: 'Objets', symbols: 'Symboles', flags: 'Drapeaux',
+    },
+  },
+} satisfies Record<Lang, unknown>;
+
+export type Strings = (typeof STRINGS)['en'];
+export const strings = (lang: Lang): Strings => STRINGS[lang];

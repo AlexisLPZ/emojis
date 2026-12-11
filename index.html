@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Copier-coller des emojis, sans publicité. Recherche en français et en anglais." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😀</text></svg>" />
+    <title>Emojis</title>
+    <script>
+      // Applique le thème avant l'affichage pour éviter un flash
+      (function () {
+        var t = localStorage.getItem('theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">😀</span><span data-i18n="title">Emojis</span></a>
+      <div class="search">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search" type="search" autocomplete="off" spellcheck="false" autofocus />
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+      </div>
+      <div class="actions">
+        <button id="lang" class="pill" type="button"></button>
+        <button id="theme" class="icon-btn" type="button"></button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="tone-section">
+          <h2 data-i18n="skinTone"></h2>
+          <div id="tones" class="tones" role="radiogroup"></div>
+        </section>
+        <nav id="nav" class="nav"></nav>
+      </aside>
+
+      <main id="main">
+        <div id="content"></div>
+        <footer class="footer">
+          <span data-i18n="footer"></span>
+          <a href="https://emojibase.dev" target="_blank" rel="noopener">Emojibase</a> ·
+          <a href="https://github.com/AlexisLPZ/emojis" target="_blank" rel="noopener">GitHub</a>
+        </footer>
+      </main>
+    </div>
+
+    <div class="composer">
+      <label for="compose" data-i18n="compose"></label>
+      <input id="compose" type="text" autocomplete="off" spellcheck="false" />
+      <button id="compose-copy" class="btn primary" type="button" data-i18n="copyAll"></button>
+      <button id="compose-clear" class="btn" type="button" data-i18n="clear"></button>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
